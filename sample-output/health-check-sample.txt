@@ -1,0 +1,84 @@
+==========================================
+ Linux Health Check - Salihin
+ Time: 2026-12-24 07:42:51 +08
+==========================================
+
+[1] Uptime & Load
+ 07:42:51 up 9 min,  1 user,  load average: 0.12, 0.16, 0.11
+
+[2] CPU Usage (top 5 processes)
+    PID COMMAND         %CPU
+    670 bash            20.0
+      1 systemd          0.3
+     97 systemd-udevd    0.1
+     54 systemd-journal  0.0
+    158 networkd-dispat  0.0
+
+[3] Memory
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       425Mi       3.2Gi       4.1Mi       193Mi       3.3Gi
+Swap:          1.0Gi          0B       1.0Gi
+Memory used: 11%
+
+[4] Disk Usage
+Filesystem      Size  Used Avail Use% Mounted on
+none            1.9G     0  1.9G   0% /usr/lib/modules/6.18.58.1-microsoft-standard-WSL2
+/dev/sdb         97M   97M     0 100% /usr/src/linux-headers-6.18.58.1-microsoft-standard-WSL2
+none            1.9G  4.0K  1.9G   1% /mnt/wsl
+drivers         284G  201G   84G  71% /usr/lib/wsl/drivers
+/dev/sdd       1007G  1.3G  955G   1% /
+none            1.9G   36K  1.9G   1% /mnt/wslg
+none            1.9G     0  1.9G   0% /usr/lib/wsl/lib
+rootfs          1.9G  3.4M  1.9G   1% /init
+none            1.9G  516K  1.9G   1% /run
+none            1.9G     0  1.9G   0% /run/lock
+none            1.9G     0  1.9G   0% /run/shm
+none            1.9G   80K  1.9G   1% /mnt/wslg/versions.txt
+none            1.9G   80K  1.9G   1% /mnt/wslg/doc
+C:\             284G  201G   84G  71% /mnt/c
+D:\             192G   13G  179G   7% /mnt/d
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+
+[5] Failed systemd Units
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+
+[6] Listening Ports
+Netid State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess
+udp   UNCONN 0      0          127.0.0.54:53        0.0.0.0:*          
+udp   UNCONN 0      0       127.0.0.53%lo:53        0.0.0.0:*          
+udp   UNCONN 0      0      10.255.255.254:53        0.0.0.0:*          
+udp   UNCONN 0      0           127.0.0.1:323       0.0.0.0:*          
+udp   UNCONN 0      0           127.0.0.1:323       0.0.0.0:*          
+udp   UNCONN 0      0               [::1]:323          [::]:*          
+udp   UNCONN 0      0               [::1]:323          [::]:*          
+tcp   LISTEN 0      4096    127.0.0.53%lo:53        0.0.0.0:*          
+tcp   LISTEN 0      1000   10.255.255.254:53        0.0.0.0:*          
+tcp   LISTEN 0      4096       127.0.0.54:53        0.0.0.0:*          
+
+[7] Recent Errors (last 20 lines from journal)
+Dec 24 07:21:22 Salihin kernel: PCI: Fatal: No config space access function found
+Dec 24 07:21:22 Salihin unknown: WSL (129) ERROR: CheckConnection: getaddrinfo() failed: -5
+Dec 24 07:21:22 Salihin kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Dec 24 07:21:22 Salihin kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 24 07:21:22 Salihin kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 24 07:21:22 Salihin kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 24 07:21:22 Salihin kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 24 07:33:01 Salihin systemd[1]: Failed unmounting init.mount - /init.
+Dec 24 07:33:01 Salihin systemd[1]: Failed unmounting tmp-.X11\x2dunix.mount - /tmp/.X11-unix.
+-- Boot b30b3d7bffa1463a895b3ccfa3b39db8 --
+Dec 24 07:33:17 Salihin kernel: PCI: Fatal: No config space access function found
+Dec 24 07:33:17 Salihin kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Dec 24 07:33:17 Salihin kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 24 07:33:17 Salihin kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 24 07:33:17 Salihin kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Dec 24 07:33:17 Salihin kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Dec 24 07:34:01 Salihin unknown: WSL (131) ERROR: CheckConnection: getaddrinfo() failed: -5
+
+==========================================
+ STATUS: WARNING
+  - Disk /usr/src/linux-headers-6.18.58.1-microsoft-standard-WSL2 at 100% (threshold 90%)
+==========================================
