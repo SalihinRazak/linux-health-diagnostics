@@ -27,7 +27,7 @@ Example:
 ./scripts/collect-diag.sh
 ```
 
-![collect-diag output](sample-output/collect-diag-output.png)
+![collect-diag output](https://sample-output/collect-diag-output.png)
 
 ## Notes
 Sample output is in `sample-output/health-check-sample.txt`.
