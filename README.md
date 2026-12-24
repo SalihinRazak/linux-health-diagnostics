@@ -16,7 +16,7 @@ Example:
 
 ![health-check output](sample-output/health-check-output.png)
 
-![collect-diag output](sample-output/collect-diag-output.png)
+![collect-diag output](sample-output/collect-diag-output2.png)
 
 ### collect-diag.sh
 Packages the output of network config, disk, memory, failed units, and recent logs into a .tar.gz file. I use this when I need to attach diagnostics to a ticket or send it over for escalation.
