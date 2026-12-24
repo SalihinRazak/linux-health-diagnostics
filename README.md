@@ -27,6 +27,7 @@ Example:
 ./scripts/collect-diag.sh
 ```
 
+![health-check output](sample-output/health-check-output.png)
 
 ## Notes
 Sample output is in `sample-output/health-check-sample.txt`.
