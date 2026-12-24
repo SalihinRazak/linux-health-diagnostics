@@ -14,6 +14,7 @@ Example:
 ./scripts/health-check.sh --threshold-disk 80 --threshold-mem 75
 ```
 
+![health-check output](sample-output/health-check-output.png)
 
 ### collect-diag.sh
 Packages the output of network config, disk, memory, failed units, and recent logs into a .tar.gz file. I use this when I need to attach diagnostics to a ticket or send it over for escalation.
@@ -23,6 +24,8 @@ Example:
 ```bash
 ./scripts/collect-diag.sh
 ```
+
+![collect-diag output](sample-output/collect-diag-output.png)
 
 ## Notes
 Sample output is in `sample-output/health-check-sample.txt`.
