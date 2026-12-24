@@ -1,29 +1,28 @@
 # Linux Health Check & Diagnostic Bundle
 
-L1 on-call scripts for Linux server triage. Built for Cloud Server Operation Engineer workflow (24/7 monitoring, SLA triage, structured L2 escalation).
+Small bash scripts I put together to make basic Linux server checks faster. Instead of running uptime, free, df, and checking systemd logs one by one, this just dumps everything into one place.
 
 ## Scripts
 
-### scripts/health-check.sh
-Quick health snapshot: uptime, CPU, memory, disk, failed systemd units, listening ports, recent journal errors. Returns OK/WARNING based on thresholds.
+### health-check.sh
+Prints a quick snapshot of the machine: uptime, top CPU processes, memory, disk usage, failed systemd services, listening ports, and recent errors from journalctl. Also flags a warning if disk or memory crosses a set threshold.
 
-Usage:
+Example:
     ./scripts/health-check.sh
     ./scripts/health-check.sh --threshold-disk 80 --threshold-mem 75
 
-### scripts/collect-diag.sh
-Bundles system, network, disk, service, and log diagnostics into a timestamped .tar.gz for L2 escalation.
+### collect-diag.sh
+Packages the output of network config, disk, memory, failed units, and recent logs into a .tar.gz file. I use this when I need to attach diagnostics to a ticket or send it over for escalation.
 
-Usage:
+Example:
     ./scripts/collect-diag.sh
 
-## Sample Output
-See sample-output/health-check-sample.txt.
+## Notes
+Sample output is in sample-output/health-check-sample.txt.
 
-## Commands Practiced (mapped to JD)
+Commands used inside the scripts:
 - systemctl --failed, journalctl -p err
 - ss -tulnp, ip a, ip route
 - df -h, free -h, ps, dmesg
 
-## Environment
-Tested on Ubuntu 24.04 (WSL2, systemd enabled).
+Tested on Ubuntu 24.04 running inside WSL2 with systemd enabled.
