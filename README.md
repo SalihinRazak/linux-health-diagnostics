@@ -8,17 +8,24 @@ Small bash scripts I put together to make basic Linux server checks faster. Inst
 Prints a quick snapshot of the machine: uptime, top CPU processes, memory, disk usage, failed systemd services, listening ports, and recent errors from journalctl. Also flags a warning if disk or memory crosses a set threshold.
 
 Example:
-    ./scripts/health-check.sh
-    ./scripts/health-check.sh --threshold-disk 80 --threshold-mem 75
+
+```bash
+./scripts/health-check.sh
+./scripts/health-check.sh --threshold-disk 80 --threshold-mem 75
+```
+
 
 ### collect-diag.sh
 Packages the output of network config, disk, memory, failed units, and recent logs into a .tar.gz file. I use this when I need to attach diagnostics to a ticket or send it over for escalation.
 
 Example:
-    ./scripts/collect-diag.sh
+
+```bash
+./scripts/collect-diag.sh
+```
 
 ## Notes
-Sample output is in sample-output/health-check-sample.txt.
+Sample output is in `sample-output/health-check-sample.txt`.
 
 Commands used inside the scripts:
 - systemctl --failed, journalctl -p err
