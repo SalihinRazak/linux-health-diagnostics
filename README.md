@@ -1,5 +1,7 @@
 # Linux Health Check & Diagnostic Bundle
 
+![CI](https://github.com/SalihinRazak/linux-health-diagnostics/actions/workflows/ci.yml/badge.svg)
+
 Small bash scripts I put together to make basic Linux server checks faster. Instead of running uptime, free, df, and checking systemd logs one by one, this just dumps everything into one place.
 
 ## Scripts
