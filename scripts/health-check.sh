@@ -7,20 +7,49 @@ set -euo pipefail
 DISK_THRESHOLD=90
 MEM_THRESHOLD=85
 
+validate_threshold() {
+  local name="$1"
+  local value="$2"
+  if [[ -z "$value" ]]; then
+    echo "ERROR: $name requires a value (0-100)" >&2
+    exit 1
+  fi
+  if ! [[ "$value" =~ ^[0-9]+$ ]]; then
+    echo "ERROR: $name must be an integer, got '$value'" >&2
+    exit 1
+  fi
+  if (( value < 0 || value > 100 )); then
+    echo "ERROR: $name must be between 0 and 100, got $value" >&2
+    exit 1
+  fi
+}
+
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --threshold-disk) DISK_THRESHOLD="$2"; shift 2 ;;
-    --threshold-mem)  MEM_THRESHOLD="$2";  shift 2 ;;
-    *) echo "Unknown arg: $1"; exit 1 ;;
+    --threshold-disk)
+      validate_threshold "threshold-disk" "${2:-}"
+      DISK_THRESHOLD="$2"
+      shift 2
+      ;;
+    --threshold-mem)
+      validate_threshold "threshold-mem" "${2:-}"
+      MEM_THRESHOLD="$2"
+      shift 2
+      ;;
+    *)
+      echo "Unknown arg: $1" >&2
+      echo "Usage: $0 [--threshold-disk N] [--threshold-mem N]" >&2
+      exit 1
+      ;;
   esac
 done
 
-HOSTNAME=$(hostname)
+HOST_NAME=$(hostname)
 NOW=$(date '+%Y-%m-%d %H:%M:%S %Z')
 WARNINGS=()
 
 echo "=========================================="
-echo " Linux Health Check - $HOSTNAME"
+echo " Linux Health Check - $HOST_NAME"
 echo " Time: $NOW"
 echo "=========================================="
 
