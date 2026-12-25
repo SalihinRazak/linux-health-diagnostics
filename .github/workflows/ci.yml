@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Bash syntax
+        run: |
+          bash -n scripts/health-check.sh
+          bash -n scripts/collect-diag.sh
+
+      - name: Verify scripts are executable
+        run: |
+          test -x scripts/health-check.sh
+          test -x scripts/collect-diag.sh
+
+      - name: Run ShellCheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck
+          shellcheck scripts/health-check.sh scripts/collect-diag.sh
