@@ -3,6 +3,7 @@
 # Usage: ./collect-diag.sh [output_dir]
 
 set -euo pipefail
+umask 077
 
 OUT_DIR="${1:-./diag-$(hostname)-$(date +%Y%m%d-%H%M%S)}"
 mkdir -p "$OUT_DIR"
