@@ -32,6 +32,7 @@ Example:
 ![collect-diag output](sample-output/collect-diag-output.png)
 
 ## Notes
+
 Sample output is in `sample-output/health-check-sample.txt`.
 
 Commands used inside the scripts:
@@ -40,3 +41,10 @@ Commands used inside the scripts:
 - df -h, free -h, ps, dmesg
 
 Tested on Ubuntu 24.04 running inside WSL2 with systemd enabled.
+
+## Security Notes
+
+- `collect-diag.sh` runs `umask 077` so generated diagnostic archives are only readable by the owner (`600`).
+- Diagnostic archives may contain **sensitive information**: internal IP addresses, hostnames, process lists, system logs, and network configuration.
+- **Do not upload raw diagnostic archives to GitHub or share them publicly** without reviewing and redacting sensitive data first.
+
