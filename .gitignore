@@ -1,2 +1,20 @@
+# Generated diagnostic archives (may contain sensitive data)
+*.tar.gz
 diag-*/
+diag-*.tar.gz
+
+# Temporary output
+*.log
+*.tmp
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspacediag-*/
 diag-*.tar.gz
