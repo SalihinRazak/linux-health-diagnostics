@@ -16,5 +16,4 @@ Thumbs.db
 .vscode/
 .idea/
 *.sublime-project
-*.sublime-workspacediag-*/
-diag-*.tar.gz
+*.sublime-workspace
